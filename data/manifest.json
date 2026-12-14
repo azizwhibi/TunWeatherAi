@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T21:41:17+01:00",
-  "generated_at_local": "2026-12-14 21:41 (Africa/Tunis)",
+  "generated_at": "2026-12-14T21:44:18+01:00",
+  "generated_at_local": "2026-12-14 21:44 (Africa/Tunis)",
   "source": "Open-Meteo",
   "forecast_source": "https://api.open-meteo.com/v1/forecast",
   "archive_source": "https://archive-api.open-meteo.com/v1/archive",
@@ -23,9 +23,9 @@
     "jendouba"
   ],
   "pdf_sha256": {
-    "en": "5c33a809cb2ba8e9d00e96d47a75948ff2ff875e4625e8410d37123478e5d1a1",
-    "fr": "59f4ab6d88210f617ae363eeaf63c0e5ab24f43e2d9b9e63b5c000dfd80c9349",
-    "ar": "92881a4c0bfbb7dfa78c0e582344a61ab8f51bea72e65e59057a06f9e7b23737"
+    "en": "8936e10a13c78344f3abbe121949a89bb0a4e87bc5cf2be7faaa844b596f1751",
+    "fr": "4e57798818cefd324893cac8bfea0ef65ee1296661c37d074805046b918ee9c1",
+    "ar": "d8f01147f951244a73efa72347246ce9d75042154500b8c483eb56fed30bffcf"
   },
   "indexed": true,
   "index_chunks": {
