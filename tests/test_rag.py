@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -18,7 +18,6 @@ from weather_rag.config import (
 from weather_rag.prompts import REFUSALS
 from weather_rag.rag import (
     RAGService,
-    RetrievedSource,
     build_messages,
     create_llm,
     format_sources,
@@ -46,13 +45,14 @@ def _docs():
 
 def test_build_messages_includes_context_language_timestamp_and_history():
     history = [
-        {"role": "user", "content": "Hello"},
-        {"role": "assistant", "content": "Hi"},
+        {"role": "user", "content": "Old user message"},
+        {"role": "assistant", "content": "Old assistant message"},
         {"role": "user", "content": "Tell me about Tozeur"},
         {"role": "assistant", "content": "It is in the south."},
         {"role": "user", "content": "When should I go?"},
         {"role": "assistant", "content": "Spring is good."},
-        {"role": "user", "content": "This one should be dropped"},
+        {"role": "user", "content": "Latest user message"},
+        {"role": "assistant", "content": "Latest assistant message"},
     ]
     messages = build_messages(
         "What about summer?",
@@ -69,7 +69,9 @@ def test_build_messages_includes_context_language_timestamp_and_history():
     assert "What about summer?" in messages[-1].content
     assert "[p. 5]" in messages[-1].content
     assert "Tozeur" in messages[-1].content
-    assert "This one should be dropped" not in "\n".join(str(m.content) for m in messages)
+    all_content = "\n".join(str(m.content) for m in messages)
+    assert "Old user message" not in all_content
+    assert "Latest user message" in all_content
 
 
 def test_format_sources_dedupes_pages():
@@ -154,7 +156,7 @@ def test_manifest_age_and_staleness(tmp_path):
         encoding="utf-8",
     )
     manifest = load_manifest(path)
-    now = datetime(2026, 12, 15, 10, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 15, 10, 0, tzinfo=UTC)
     assert manifest_age_hours(manifest, now) == 24.0
     assert is_manifest_stale(manifest, 36, now) is False
     assert is_manifest_stale(manifest, 12, now) is True

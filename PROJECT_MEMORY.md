@@ -52,7 +52,7 @@ graphify query "<question>"
 
 ## Known risks
 
-- Python 3.14 is the default; use Python 3.12 for the project venv.
+- Python 3.14 is the default and `py -3.12` is broken; the project venv is Python 3.13 at `.venv\Scripts\python.exe`.
 - Playwright Chromium must be installed with `playwright install chromium`.
 - The embedding model downloads on first index build.
 - Live OpenRouter testing requires `OPENROUTER_API_KEY`.

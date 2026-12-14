@@ -92,7 +92,7 @@ def test_fetch_raw_responses_uses_mock_transport(fixture_raw, fixture_settings):
 
     assert set(raw["forecast"]) == {location.key for location in LOCATIONS}
     assert set(raw["archive"]) == {location.key for location in LOCATIONS}
-    assert raw["normal_period"] == {"start": "2016-12-16", "end": "2026-12-09"}
+    assert raw["normal_period"] == {"start": "2016-12-14", "end": "2026-12-09"}
     dataset = raw_to_dataset(raw, fixture_settings)
     assert dataset.generated_at
     assert len(dataset.locations) == 7

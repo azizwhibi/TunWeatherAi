@@ -1,15 +1,15 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
-import fitz
+import pymupdf
 import pytest
-
 from update_corpus import run_update
+
 from weather_rag.pdf_generator import PDFRenderError
 
-NOW = datetime(2026, 12, 14, 10, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 14, 10, 0, tzinfo=UTC)
 
 
 def _read_manifest(path: Path) -> dict:
@@ -42,7 +42,7 @@ def test_dry_run_writes_pdfs_and_manifest(temp_settings, project_root):
     for language in ("en", "fr", "ar"):
         pdf = temp_settings.pdf_dir / f"tunisia_weather_{language}.pdf"
         assert pdf.exists()
-        with fitz.open(pdf) as document:
+        with pymupdf.open(pdf) as document:
             assert document.page_count >= 6
     assert not (temp_settings.faiss_dir / "en").exists()
 

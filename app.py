@@ -20,7 +20,7 @@ from weather_rag.config import (  # noqa: E402
     load_settings,
 )
 from weather_rag.corpus import LANGUAGES  # noqa: E402
-from weather_rag.i18n import LANGUAGE_NAMES, DIRECTIONS, ui_strings  # noqa: E402
+from weather_rag.i18n import DIRECTIONS, LANGUAGE_NAMES, ui_strings  # noqa: E402
 from weather_rag.ingest import MissingIndexError  # noqa: E402
 from weather_rag.rag import RAGService, format_sources  # noqa: E402
 

@@ -1,0 +1,10 @@
+# Never extract generated or binary artifacts.
+.venv/
+graphify-out/
+data/source/
+data/faiss_index/
+data/cache/
+tests/fixtures/
+__pycache__/
+*.pyc
+*.pdf

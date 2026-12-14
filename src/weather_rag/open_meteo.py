@@ -5,9 +5,10 @@ from __future__ import annotations
 import json
 import time
 from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
+from collections.abc import Mapping
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -259,9 +260,9 @@ def _parse_timestamp(value: str | datetime | None, tz_name: str) -> datetime:
     elif value:
         timestamp = datetime.fromisoformat(value)
     else:
-        timestamp = datetime.now(timezone.utc)
+        timestamp = datetime.now(UTC)
     if timestamp.tzinfo is None:
-        timestamp = timestamp.replace(tzinfo=timezone.utc)
+        timestamp = timestamp.replace(tzinfo=UTC)
     return timestamp.astimezone(ZoneInfo(tz_name))
 
 

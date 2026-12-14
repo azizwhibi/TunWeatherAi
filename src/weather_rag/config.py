@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Mapping
 
 from dotenv import dotenv_values
 
@@ -136,10 +136,10 @@ def manifest_age_hours(manifest: Mapping[str, object] | None, now: datetime | No
     except ValueError:
         return None
     if timestamp.tzinfo is None:
-        timestamp = timestamp.replace(tzinfo=timezone.utc)
-    current = now or datetime.now(timezone.utc)
+        timestamp = timestamp.replace(tzinfo=UTC)
+    current = now or datetime.now(UTC)
     if current.tzinfo is None:
-        current = current.replace(tzinfo=timezone.utc)
+        current = current.replace(tzinfo=UTC)
     return max(0.0, (current - timestamp).total_seconds() / 3600.0)
 
 

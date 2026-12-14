@@ -6,7 +6,7 @@ Spec: `spec/SPEC-weather-rag-chatbot.md`
 
 Build the system in vertical slices: bootstrap and context tooling first, then data, PDFs, indexing, RAG, UI, update orchestration, real corpus generation, automation, and finally the committed Graphify graph.
 
-Python 3.12 will be used for the project virtual environment because the default system Python is 3.14 and binary wheels for PyTorch/FAISS are safer on 3.12.
+Python 3.13 will be used for the project virtual environment because the default system Python is 3.14, `py -3.12` is broken on this machine, and binary wheels for PyTorch/FAISS are available on 3.13.
 
 ## Components and Order
 
@@ -62,7 +62,7 @@ Python 3.12 will be used for the project virtual environment because the default
 
 | Risk | Mitigation |
 |---|---|
-| Python 3.14 wheel gaps for torch/FAISS | Use Python 3.12 for `.venv` |
+| Python 3.14 wheel gaps for torch/FAISS | Use Python 3.13 for `.venv` |
 | Playwright browser missing | Run `playwright install chromium`; clear error in PDF generator |
 | Embedding model download is slow or blocked | Cache model; tests use fake embeddings; real index build is separate |
 | Open-Meteo rate limits/timeouts | Retries, timeout, raw cache, atomic update; preserve previous corpus on failure |
