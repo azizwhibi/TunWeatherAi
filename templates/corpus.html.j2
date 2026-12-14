@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t.document_title }}</title>
+  <style>{{ css }}</style>
+</head>
+<body dir="{{ direction }}">
+
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Open-Meteo · {{ t.document_subtitle }}</div>
+      <h1>{{ t.document_title }}</h1>
+      <p class="subtitle">{{ t.document_subtitle }}</p>
+
+      <div class="meta-grid">
+        <div>
+          <span>{{ t.generated_label }}</span>
+          <strong>{{ dataset.generated_at_local }}</strong>
+        </div>
+        <div>
+          <span>{{ t.source_label }}</span>
+          <strong>Open-Meteo</strong>
+        </div>
+        <div>
+          <span>{{ t.normal_period_label }}</span>
+          <strong>{{ dataset.normal_period_start }} → {{ dataset.normal_period_end }}</strong>
+        </div>
+      </div>
+
+      <h2>{{ t.cover_locations }}</h2>
+      <ul class="location-list">
+        {% for loc in dataset.locations %}
+        <li>{{ loc.location.name(lang) }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <p class="disclaimer">{{ t.disclaimer }}</p>
+  </section>
+
+  <section class="page">
+    <h2>{{ t.overview_title }}</h2>
+    <p class="lede">{{ t.overview_p1 }}</p>
+    <p>{{ t.overview_p2 }}</p>
+    <p>{{ t.overview_p3 }}</p>
+    <div class="callout">
+      <strong>{{ t.normal_period_label }}:</strong>
+      {{ dataset.normal_period_start }} → {{ dataset.normal_period_end }}
+      <br>
+      <span class="small">{{ t.units_note }}</span>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>{{ t.regional_title }}</h2>
+    <p class="lede">{{ t.regional_intro }}</p>
+    {% for loc in dataset.locations %}
+    {% set summary = annual_summary(loc.normals) %}
+    <div class="card">
+      <div class="card-header">
+        <h3>{{ loc.location.name(lang) }}</h3>
+        <span class="tag">{{ loc.current.observed_at }}</span>
+      </div>
+      <p class="current-line">
+        {{ t.current_sentence.format(
+          weather=weather_label(loc.current.weather_code, lang),
+          temp=format_number(loc.current.temperature_c),
+          apparent=format_number(loc.current.apparent_temperature_c),
+          humidity=format_number(loc.current.humidity_pct, 0),
+          wind=format_number(loc.current.wind_speed_kmh)
+        ) }}
+      </p>
+      <div class="summary-grid">
+        <div><span>{{ t.annual_high }}</span><strong>{{ format_number(summary.avg_high_c) }} °C</strong></div>
+        <div><span>{{ t.annual_low }}</span><strong>{{ format_number(summary.avg_low_c) }} °C</strong></div>
+        <div><span>{{ t.annual_rain }}</span><strong>{{ format_number(summary.annual_precipitation_mm) }} mm</strong></div>
+        <div><span>{{ t.annual_wind }}</span><strong>{{ format_number(summary.avg_wind_max_kmh) }} km/h</strong></div>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="page">
+    <h2>{{ t.forecast_title }}</h2>
+    <p class="lede">{{ t.forecast_intro }}</p>
+    {% for loc in dataset.locations %}
+    <h3>{{ loc.location.name(lang) }}</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>{{ t.table_date }}</th>
+          <th>{{ t.table_weather }}</th>
+          <th>{{ t.table_high }}</th>
+          <th>{{ t.table_low }}</th>
+          <th>{{ t.table_rain }}</th>
+          <th>{{ t.table_wind }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for day in loc.forecast %}
+        <tr>
+          <td>{{ day.date }}</td>
+          <td>{{ weather_label(day.weather_code, lang) }}</td>
+          <td>{{ format_number(day.temp_max_c) }}</td>
+          <td>{{ format_number(day.temp_min_c) }}</td>
+          <td>{{ format_number(day.precipitation_sum_mm) }}</td>
+          <td>{{ format_number(day.wind_speed_max_kmh) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endfor %}
+  </section>
+
+  <section class="page">
+    <h2>{{ t.normals_title }}</h2>
+    <p class="lede">{{ t.normals_intro }}</p>
+    {% for loc in dataset.locations %}
+    <h3>{{ loc.location.name(lang) }}</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>{{ t.table_month }}</th>
+          <th>{{ t.table_high }}</th>
+          <th>{{ t.table_low }}</th>
+          <th>{{ t.table_rain }}</th>
+          <th>{{ t.table_wind }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for normal in loc.normals %}
+        <tr>
+          <td>{{ month_name(normal.month, lang) }}</td>
+          <td>{{ format_number(normal.temp_max_c) }}</td>
+          <td>{{ format_number(normal.temp_min_c) }}</td>
+          <td>{{ format_number(normal.precipitation_mm) }}</td>
+          <td>{{ format_number(normal.wind_max_kmh) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endfor %}
+  </section>
+
+  <section class="page">
+    <h2>{{ t.travel_title }}</h2>
+    <p class="lede">{{ t.travel_intro }}</p>
+    {% for loc in dataset.locations %}
+    <div class="card">
+      <div class="card-header">
+        <h3>{{ loc.location.name(lang) }}</h3>
+        <span class="tag">{{ t.best_months_label }}</span>
+      </div>
+      <p>{{ t.best_months_sentence.format(months=best_month_names(loc.normals, lang)) }}</p>
+      <p class="small">
+        {{ t.annual_high }} {{ format_number(annual_summary(loc.normals).avg_high_c) }} °C ·
+        {{ t.annual_low }} {{ format_number(annual_summary(loc.normals).avg_low_c) }} °C ·
+        {{ t.annual_rain }} {{ format_number(annual_summary(loc.normals).annual_precipitation_mm) }} mm
+      </p>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="page">
+    <h2>{{ t.safety_title }}</h2>
+    <p class="lede">{{ t.safety_intro }}</p>
+    <ul class="bullet-list">
+      {% for item in t.safety_items %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    <div class="callout">
+      <p>{{ t.methodology_p2 }}</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>{{ t.methodology_title }}</h2>
+    <p>{{ t.methodology_p1 }}</p>
+    <p class="small">
+      <strong>{{ t.source_label }}:</strong>
+      <a href="{{ dataset.forecast_source }}">{{ dataset.forecast_source }}</a><br>
+      <a href="{{ dataset.archive_source }}">{{ dataset.archive_source }}</a>
+    </p>
+    <p class="small">{{ t.units_note }}</p>
+
+    <h2>{{ t.glossary_title }}</h2>
+    <dl class="glossary">
+      {% for term, definition in t.glossary_items %}
+      <dt>{{ term }}</dt>
+      <dd>{{ definition }}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+
+</body>
+</html>

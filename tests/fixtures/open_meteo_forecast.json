@@ -1,0 +1,499 @@
+{
+  "tunis": {
+    "latitude": 36.8065,
+    "longitude": 10.1815,
+    "timezone": "Africa/Tunis",
+    "current": {
+      "time": "2026-12-14T12:00",
+      "interval": 900,
+      "temperature_2m": 7.7,
+      "relative_humidity_2m": 62,
+      "apparent_temperature": 7.2,
+      "precipitation": 0.1,
+      "weather_code": 51,
+      "wind_speed_10m": 24.4
+    },
+    "daily": {
+      "time": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "weather_code": [
+        51,
+        3,
+        0,
+        0,
+        1,
+        2,
+        2
+      ],
+      "temperature_2m_max": [
+        11.0,
+        9.3,
+        8.9,
+        9.9,
+        11.6,
+        12.5,
+        12.0
+      ],
+      "temperature_2m_min": [
+        4.3,
+        4.7,
+        4.5,
+        3.8,
+        2.9,
+        2.2,
+        2.0
+      ],
+      "precipitation_sum": [
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wind_speed_10m_max": [
+        24.4,
+        23.2,
+        21.9,
+        20.3,
+        18.5,
+        16.5,
+        14.3
+      ]
+    }
+  },
+  "sousse": {
+    "latitude": 35.8256,
+    "longitude": 10.6084,
+    "timezone": "Africa/Tunis",
+    "current": {
+      "time": "2026-12-14T12:00",
+      "interval": 900,
+      "temperature_2m": 9.1,
+      "relative_humidity_2m": 62,
+      "apparent_temperature": 8.7,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 23.3
+    },
+    "daily": {
+      "time": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "weather_code": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "temperature_2m_max": [
+        14.0,
+        13.4,
+        11.8,
+        10.1,
+        9.7,
+        10.8,
+        12.4
+      ],
+      "temperature_2m_min": [
+        4.2,
+        5.0,
+        5.5,
+        5.5,
+        5.0,
+        4.1,
+        3.3
+      ],
+      "precipitation_sum": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wind_speed_10m_max": [
+        23.3,
+        24.4,
+        25.2,
+        25.8,
+        26.0,
+        25.9,
+        25.5
+      ]
+    }
+  },
+  "sfax": {
+    "latitude": 34.7406,
+    "longitude": 10.7603,
+    "timezone": "Africa/Tunis",
+    "current": {
+      "time": "2026-12-14T12:00",
+      "interval": 900,
+      "temperature_2m": 9.2,
+      "relative_humidity_2m": 62,
+      "apparent_temperature": 8.8,
+      "precipitation": 0.0,
+      "weather_code": 2,
+      "wind_speed_10m": 9.2
+    },
+    "daily": {
+      "time": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "weather_code": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "temperature_2m_max": [
+        14.5,
+        12.8,
+        11.2,
+        10.8,
+        11.8,
+        13.5,
+        14.4
+      ],
+      "temperature_2m_min": [
+        3.9,
+        4.2,
+        4.9,
+        5.6,
+        6.0,
+        5.7,
+        5.0
+      ],
+      "precipitation_sum": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wind_speed_10m_max": [
+        9.2,
+        9.2,
+        11.5,
+        13.8,
+        15.9,
+        18.0,
+        19.8
+      ]
+    }
+  },
+  "tozeur": {
+    "latitude": 33.9197,
+    "longitude": 8.1335,
+    "timezone": "Africa/Tunis",
+    "current": {
+      "time": "2026-12-14T12:00",
+      "interval": 900,
+      "temperature_2m": 9.1,
+      "relative_humidity_2m": 62,
+      "apparent_temperature": 8.7,
+      "precipitation": 2.7,
+      "weather_code": 61,
+      "wind_speed_10m": 21.9
+    },
+    "daily": {
+      "time": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "weather_code": [
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61
+      ],
+      "temperature_2m_max": [
+        13.5,
+        13.0,
+        13.9,
+        15.6,
+        16.6,
+        16.1,
+        14.5
+      ],
+      "temperature_2m_min": [
+        4.6,
+        4.3,
+        4.5,
+        5.2,
+        5.9,
+        6.4,
+        6.2
+      ],
+      "precipitation_sum": [
+        2.7,
+        4.0,
+        5.0,
+        5.2,
+        4.7,
+        3.5,
+        2.1
+      ],
+      "wind_speed_10m_max": [
+        21.9,
+        20.3,
+        18.5,
+        16.5,
+        14.4,
+        12.2,
+        9.9
+      ]
+    }
+  },
+  "tabarka": {
+    "latitude": 36.9544,
+    "longitude": 8.7581,
+    "timezone": "Africa/Tunis",
+    "current": {
+      "time": "2026-12-14T12:00",
+      "interval": 900,
+      "temperature_2m": 7.2,
+      "relative_humidity_2m": 62,
+      "apparent_temperature": 6.8,
+      "precipitation": 24.5,
+      "weather_code": 65,
+      "wind_speed_10m": 23.1
+    },
+    "daily": {
+      "time": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "weather_code": [
+        65,
+        65,
+        65,
+        65,
+        61,
+        61,
+        51
+      ],
+      "temperature_2m_max": [
+        10.0,
+        8.4,
+        7.9,
+        8.8,
+        10.5,
+        11.5,
+        11.0
+      ],
+      "temperature_2m_min": [
+        4.4,
+        4.7,
+        4.4,
+        3.6,
+        2.7,
+        2.1,
+        2.0
+      ],
+      "precipitation_sum": [
+        24.5,
+        22.9,
+        18.0,
+        11.7,
+        5.8,
+        1.9,
+        0.2
+      ],
+      "wind_speed_10m_max": [
+        23.1,
+        21.7,
+        20.0,
+        18.2,
+        16.2,
+        14.0,
+        11.8
+      ]
+    }
+  },
+  "djerba": {
+    "latitude": 33.8756,
+    "longitude": 10.857,
+    "timezone": "Africa/Tunis",
+    "current": {
+      "time": "2026-12-14T12:00",
+      "interval": 900,
+      "temperature_2m": 8.8,
+      "relative_humidity_2m": 62,
+      "apparent_temperature": 8.3,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 22.4
+    },
+    "daily": {
+      "time": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "weather_code": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2
+      ],
+      "temperature_2m_max": [
+        12.9,
+        11.3,
+        10.9,
+        11.9,
+        13.6,
+        14.5,
+        14.0
+      ],
+      "temperature_2m_min": [
+        4.6,
+        4.3,
+        4.5,
+        5.2,
+        5.9,
+        6.3,
+        6.3
+      ],
+      "precipitation_sum": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wind_speed_10m_max": [
+        22.4,
+        20.9,
+        19.2,
+        17.2,
+        15.2,
+        13.0,
+        10.7
+      ]
+    }
+  },
+  "jendouba": {
+    "latitude": 36.5011,
+    "longitude": 8.7802,
+    "timezone": "Africa/Tunis",
+    "current": {
+      "time": "2026-12-14T12:00",
+      "interval": 900,
+      "temperature_2m": 7.2,
+      "relative_humidity_2m": 62,
+      "apparent_temperature": 6.8,
+      "precipitation": 21.0,
+      "weather_code": 65,
+      "wind_speed_10m": 25.9
+    },
+    "daily": {
+      "time": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "weather_code": [
+        65,
+        65,
+        65,
+        65,
+        61,
+        61,
+        51
+      ],
+      "temperature_2m_max": [
+        11.0,
+        9.4,
+        8.9,
+        9.8,
+        11.5,
+        12.5,
+        12.0
+      ],
+      "temperature_2m_min": [
+        3.5,
+        4.0,
+        4.1,
+        3.6,
+        2.7,
+        1.9,
+        1.5
+      ],
+      "precipitation_sum": [
+        21.0,
+        19.3,
+        15.0,
+        9.5,
+        4.6,
+        1.4,
+        0.1
+      ],
+      "wind_speed_10m_max": [
+        25.9,
+        25.4,
+        24.7,
+        23.7,
+        22.4,
+        20.9,
+        19.1
+      ]
+    }
+  }
+}
