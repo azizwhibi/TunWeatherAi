@@ -16,6 +16,7 @@ data/cache/
 data/.tmp_*
 
 graphify-out/.graphify_*
+graphify-out/cache/
 graphify-out/cost.json
 
 .streamlit/

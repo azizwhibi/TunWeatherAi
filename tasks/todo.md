@@ -31,7 +31,7 @@
   - Verify: `pytest -q tests/test_pdf_generator.py`
   - Files: `templates/corpus.html.j2`, `templates/style.css`, `src/weather_rag/pdf_generator.py`
 
-- [ ] Task 3.2: Render three PDFs with Playwright Chromium
+- [x] Task 3.2: Render three PDFs with Playwright Chromium
   - Acceptance: each PDF has at least six pages, includes Jendouba, timestamp, attribution, and consistent numbers; Arabic extraction is correct
   - Verify: `pytest -q tests/test_pdf_generator.py`
   - Files: `src/weather_rag/pdf_generator.py`, `tests/test_pdf_generator.py`
@@ -55,19 +55,19 @@
   - Verify: `pytest -q tests/test_app_import.py`
   - Files: `app.py`, `tests/test_app_import.py`
 
-- [ ] Task 5.2: Implement `update_corpus.py` and `build_index.py`
+- [x] Task 5.2: Implement `update_corpus.py` and `build_index.py`
   - Acceptance: dry-run writes PDFs/manifest atomically; failed update preserves previous artifacts; real run builds indexes
   - Verify: `pytest -q tests/test_update_corpus.py`
   - Files: `scripts/update_corpus.py`, `scripts/build_index.py`, `tests/test_update_corpus.py`
 
 ## Phase 6 — Real Corpus, Automation, and Context
 
-- [ ] Task 6.1: Fetch live Open-Meteo data, generate real PDFs/manifest, build indexes
+- [x] Task 6.1: Fetch live Open-Meteo data, generate real PDFs/manifest, build indexes
   - Acceptance: three committed PDFs, manifest, seven locations, Arabic extraction verified; indexes local only
   - Verify: `python scripts/update_corpus.py`, `pytest -q`
   - Files: `data/source/*.pdf`, `data/manifest.json`
 
-- [ ] Task 6.2: Implement daily update script and schedule automation
+- [x] Task 6.2: Implement daily update script and schedule automation
   - Acceptance: script runs update, tests, commit, push; fails clearly without remote/push; automation scheduled at 06:00 `Africa/Tunis`
   - Verify: manual `powershell -File scripts/daily_update.ps1`; automation list shows next run
   - Files: `scripts/daily_update.ps1`

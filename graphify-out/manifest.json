@@ -1,0 +1,128 @@
+{
+  "app.py": {
+    "mtime": 1797280302.9100354,
+    "seen": 1797281146.41055,
+    "ast_hash": "1a0f9237499bc57b784eea9351694b3c",
+    "semantic_hash": "1a0f9237499bc57b784eea9351694b3c"
+  },
+  "data/manifest.json": {
+    "mtime": 1797281071.2612257,
+    "seen": 1797281146.410556,
+    "ast_hash": "922945029e670f3e78f53429f985dddd",
+    "semantic_hash": "922945029e670f3e78f53429f985dddd"
+  },
+  "scripts/build_index.py": {
+    "mtime": 1797274756.857854,
+    "seen": 1797281146.410559,
+    "ast_hash": "15a1fca67774a92910da4ca2849539f9",
+    "semantic_hash": "15a1fca67774a92910da4ca2849539f9"
+  },
+  "scripts/daily_update.ps1": {
+    "mtime": 1797274772.3564453,
+    "seen": 1797281146.4105604,
+    "ast_hash": "ee20dfc21c7225a03bf3d039f0aa4b7d",
+    "semantic_hash": "ee20dfc21c7225a03bf3d039f0aa4b7d"
+  },
+  "scripts/update_corpus.py": {
+    "mtime": 1797279279.8665233,
+    "seen": 1797281146.4105618,
+    "ast_hash": "5a339dae7e115694e28ee187f68050c3",
+    "semantic_hash": "5a339dae7e115694e28ee187f68050c3"
+  },
+  "src/weather_rag/__init__.py": {
+    "mtime": 1797274555.5790281,
+    "seen": 1797281146.410563,
+    "ast_hash": "12724588e42ce7040e581c414da1d738",
+    "semantic_hash": "12724588e42ce7040e581c414da1d738"
+  },
+  "src/weather_rag/config.py": {
+    "mtime": 1797280746.246054,
+    "seen": 1797281146.4105647,
+    "ast_hash": "97ddbbdaa8fa07ecc38cdfa4389130a6",
+    "semantic_hash": "97ddbbdaa8fa07ecc38cdfa4389130a6"
+  },
+  "src/weather_rag/corpus.py": {
+    "mtime": 1797279279.8615124,
+    "seen": 1797281146.4105656,
+    "ast_hash": "b3c78a21bdd476bcc5a23af038d1f106",
+    "semantic_hash": "b3c78a21bdd476bcc5a23af038d1f106"
+  },
+  "src/weather_rag/i18n.py": {
+    "mtime": 1797280298.5327177,
+    "seen": 1797281146.4105668,
+    "ast_hash": "bf639ec9ac951647ee94434d3b95f129",
+    "semantic_hash": "bf639ec9ac951647ee94434d3b95f129"
+  },
+  "src/weather_rag/ingest.py": {
+    "mtime": 1797279279.867522,
+    "seen": 1797281146.410568,
+    "ast_hash": "fbf1074948354b495a1e2f043fa3089a",
+    "semantic_hash": "fbf1074948354b495a1e2f043fa3089a"
+  },
+  "src/weather_rag/open_meteo.py": {
+    "mtime": 1797280774.126777,
+    "seen": 1797281146.4105692,
+    "ast_hash": "6b545a5b21a921a2749260626b3c602c",
+    "semantic_hash": "6b545a5b21a921a2749260626b3c602c"
+  },
+  "src/weather_rag/pdf_generator.py": {
+    "mtime": 1797279279.864509,
+    "seen": 1797281146.4105704,
+    "ast_hash": "036960d895e8db4eaa83e773d43c9ea5",
+    "semantic_hash": "036960d895e8db4eaa83e773d43c9ea5"
+  },
+  "src/weather_rag/prompts.py": {
+    "mtime": 1797279279.8615124,
+    "seen": 1797281146.4105716,
+    "ast_hash": "da5b5542c04e2ed70024ed5e3aa44b90",
+    "semantic_hash": "da5b5542c04e2ed70024ed5e3aa44b90"
+  },
+  "src/weather_rag/rag.py": {
+    "mtime": 1797280302.8978925,
+    "seen": 1797281146.4105728,
+    "ast_hash": "d33a9d51664082ba97338617f805ae2d",
+    "semantic_hash": "d33a9d51664082ba97338617f805ae2d"
+  },
+  "tests/conftest.py": {
+    "mtime": 1797274793.1075737,
+    "seen": 1797281146.4105742,
+    "ast_hash": "b86aacbdd05b866b5c9bccb87fcfc0bf",
+    "semantic_hash": "b86aacbdd05b866b5c9bccb87fcfc0bf"
+  },
+  "tests/test_app_import.py": {
+    "mtime": 1797274793.147573,
+    "seen": 1797281146.4105752,
+    "ast_hash": "1d3efb0ca8a70345cf6ab49d80d60893",
+    "semantic_hash": "1d3efb0ca8a70345cf6ab49d80d60893"
+  },
+  "tests/test_ingest.py": {
+    "mtime": 1797274793.147573,
+    "seen": 1797281146.4105763,
+    "ast_hash": "957620972f7ebda5b2d89ab716b3d1ff",
+    "semantic_hash": "957620972f7ebda5b2d89ab716b3d1ff"
+  },
+  "tests/test_open_meteo.py": {
+    "mtime": 1797280778.8819668,
+    "seen": 1797281146.4105778,
+    "ast_hash": "d8cca1e25a8527f6ada480b109a34caa",
+    "semantic_hash": "d8cca1e25a8527f6ada480b109a34caa"
+  },
+  "tests/test_pdf_generator.py": {
+    "mtime": 1797279405.1068764,
+    "seen": 1797281146.4105787,
+    "ast_hash": "1a8e86350c29f59012463b53547fbc39",
+    "semantic_hash": "1a8e86350c29f59012463b53547fbc39"
+  },
+  "tests/test_rag.py": {
+    "mtime": 1797280750.263808,
+    "seen": 1797281146.41058,
+    "ast_hash": "6b23c7b877040fb5c8849c69e2832228",
+    "semantic_hash": "6b23c7b877040fb5c8849c69e2832228"
+  },
+  "tests/test_update_corpus.py": {
+    "mtime": 1797279405.381708,
+    "seen": 1797281146.4105809,
+    "ast_hash": "306729cb39274b03a9a084feccd2a611",
+    "semantic_hash": "306729cb39274b03a9a084feccd2a611"
+  }
+}
