@@ -21,6 +21,7 @@ from weather_rag.rag import (
     build_messages,
     create_llm,
     format_sources,
+    is_rate_limit_error,
     sources_from_documents,
     unique_sources,
 )
@@ -139,6 +140,28 @@ def test_service_refuses_without_context(tmp_path):
     assert result.answer == REFUSALS["en"]
     assert result.sources == ()
     assert llm.calls == []
+
+
+def test_rate_limit_detection():
+    class StatusError(Exception):
+        status_code = 429
+
+    class ResponseError(Exception):
+        class Response:
+            status_code = 429
+
+        response = Response()
+
+    assert is_rate_limit_error(StatusError("slow down"))
+    assert is_rate_limit_error(ResponseError("slow down"))
+    assert is_rate_limit_error(RuntimeError("Provider returned error: 429"))
+    assert is_rate_limit_error(RuntimeError("model is temporarily rate-limited upstream"))
+    assert not is_rate_limit_error(RuntimeError("connection reset by peer"))
+
+
+def test_default_model_is_gemma():
+    settings = load_settings(env={}, root=Path.cwd())
+    assert settings.openrouter_model == "google/gemma-4-26b-a4b-it:free"
 
 
 def test_missing_openrouter_key_raises():

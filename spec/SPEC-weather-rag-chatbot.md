@@ -38,7 +38,7 @@ The development workflow must also:
 2. The UI is a **Streamlit** chat app. A CLI chat interface is not part of V1.
 3. English, French, and Arabic are supported end-to-end. Each language gets its own PDF and its own FAISS index.
 4. The daily data source is **Open-Meteo**, which is free for non-commercial use and requires no API key. The generated documents contain real Open-Meteo data, not invented weather figures.
-5. OpenRouter supplies the chat model. The default is `openai/gpt-4o-mini`, configurable through `OPENROUTER_MODEL`; the chosen model must handle English, French, and Arabic.
+5. OpenRouter supplies the chat model. The default is `google/gemma-4-26b-a4b-it:free`, configurable through `OPENROUTER_MODEL`; the chosen model must handle English, French, and Arabic.
 6. Embeddings run locally via `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, configurable through `EMBEDDING_MODEL`.
 7. PDFs are rendered from HTML templates through Playwright’s bundled Chromium so Arabic shaping and Unicode text extraction work reliably on Windows.
 8. The three generated PDFs and the manifest are committed. FAISS indexes, API caches, and raw API responses are gitignored.
@@ -309,7 +309,7 @@ Git credentials are provided by the local Git configuration or credential manage
 
 ```dotenv
 OPENROUTER_API_KEY=
-OPENROUTER_MODEL=openai/gpt-4o-mini
+OPENROUTER_MODEL=google/gemma-4-26b-a4b-it:free
 OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 OPENROUTER_SITE_URL=http://localhost:8501
 OPENROUTER_APP_NAME=Tunisia Weather RAG
@@ -468,5 +468,5 @@ Target: all non-network tests pass with `pytest -q`.
 2. Daily automation time: 06:00 `Africa/Tunis`.
 3. Graphify outputs, including `graphify-out/graph.html`, are committed.
 4. The daily job commits and pushes when generated corpus files change; if there is nothing to commit, it exits successfully without an empty commit.
-5. Default OpenRouter model: `openai/gpt-4o-mini`.
+5. Default OpenRouter model: `google/gemma-4-26b-a4b-it:free`.
 6. Locations: Tunis, Sousse, Sfax, Tozeur, Tabarka, Djerba, and Jendouba.

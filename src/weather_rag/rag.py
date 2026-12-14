@@ -105,6 +105,23 @@ def _content_to_text(content: Any) -> str:
     return str(content)
 
 
+def is_rate_limit_error(error: BaseException) -> bool:
+    """Detect provider rate limits across OpenAI-compatible client errors."""
+
+    if getattr(error, "status_code", None) == 429:
+        return True
+    response = getattr(error, "response", None)
+    if getattr(response, "status_code", None) == 429:
+        return True
+    message = str(error).lower()
+    return (
+        "429" in message
+        or "rate limit" in message
+        or "rate-limited" in message
+        or "rate_limited" in message
+    )
+
+
 def create_llm(settings: Settings):
     from langchain_openai import ChatOpenAI
 

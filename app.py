@@ -22,7 +22,7 @@ from weather_rag.config import (  # noqa: E402
 from weather_rag.corpus import LANGUAGES  # noqa: E402
 from weather_rag.i18n import DIRECTIONS, LANGUAGE_NAMES, ui_strings  # noqa: E402
 from weather_rag.ingest import MissingIndexError  # noqa: E402
-from weather_rag.rag import RAGService, format_sources  # noqa: E402
+from weather_rag.rag import RAGService, format_sources, is_rate_limit_error  # noqa: E402
 
 LOGGER = logging.getLogger(__name__)
 
@@ -143,9 +143,13 @@ def main() -> None:
             _render_sources(list(result.sources), str(strings["sources"]))
     except (ConfigurationError, MissingIndexError) as exc:
         st.error(str(exc))
-    except Exception:
-        LOGGER.exception("Chat request failed")
-        st.error(str(strings["error"]))
+    except Exception as exc:
+        if is_rate_limit_error(exc):
+            LOGGER.warning("Chat request was rate-limited: %s", exc)
+            st.error(str(strings["rate_limited"]))
+        else:
+            LOGGER.exception("Chat request failed")
+            st.error(str(strings["error"]))
 
 
 if __name__ == "__main__":

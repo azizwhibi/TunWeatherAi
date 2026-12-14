@@ -79,7 +79,9 @@ def load_settings(
     values = _build_env(env_file, env)
     return Settings(
         openrouter_api_key=values.get("OPENROUTER_API_KEY", "").strip(),
-        openrouter_model=values.get("OPENROUTER_MODEL", "openai/gpt-4o-mini").strip(),
+        openrouter_model=values.get(
+            "OPENROUTER_MODEL", "google/gemma-4-26b-a4b-it:free"
+        ).strip(),
         openrouter_base_url=values.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").strip(),
         openrouter_site_url=values.get("OPENROUTER_SITE_URL", "http://localhost:8501").strip(),
         openrouter_app_name=values.get("OPENROUTER_APP_NAME", "Tunisia Weather RAG").strip(),
