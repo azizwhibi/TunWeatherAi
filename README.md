@@ -164,7 +164,7 @@ Copy `.env.example` to `.env`. Important variables:
 | Variable | Default | Purpose |
 |---|---|---|
 | `OPENROUTER_API_KEY` | empty | Required for chat |
-| `OPENROUTER_MODEL` | `google/gemma-4-26b-a4b-it:free` | Chat model |
+| `OPENROUTER_MODEL` | `nvidia/nemotron-3.5-lightning:free` | Chat model |
 | `EMBEDDING_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Local embeddings |
 | `RETRIEVAL_K` | `4` | Chunks retrieved per question |
 | `UPDATE_TIMEZONE` | `Africa/Tunis` | Corpus timestamp and daily schedule |

@@ -159,9 +159,9 @@ def test_rate_limit_detection():
     assert not is_rate_limit_error(RuntimeError("connection reset by peer"))
 
 
-def test_default_model_is_gemma():
+def test_default_model_is_nemotron():
     settings = load_settings(env={}, root=Path.cwd())
-    assert settings.openrouter_model == "google/gemma-4-26b-a4b-it:free"
+    assert settings.openrouter_model == "nvidia/nemotron-3.5-lightning:free"
 
 
 def test_missing_openrouter_key_raises():

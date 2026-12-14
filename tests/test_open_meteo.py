@@ -67,6 +67,24 @@ def test_get_json_retries_then_succeeds():
     assert calls["count"] == 2
 
 
+def test_get_json_retries_after_rate_limit(monkeypatch):
+    calls = {"count": 0}
+    sleeps: list[float] = []
+    monkeypatch.setattr("weather_rag.open_meteo.time.sleep", lambda value: sleeps.append(value))
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["count"] += 1
+        if calls["count"] == 1:
+            return httpx.Response(429, headers={"Retry-After": "7"}, json={"error": True})
+        return httpx.Response(200, json={"ok": True})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        payload = _get_json(client, "https://example.test/data", {}, attempts=3, retry_delay=0.1)
+    assert payload == {"ok": True}
+    assert calls["count"] == 2
+    assert sleeps and sleeps[0] == 7.0
+
+
 def test_fetch_raw_responses_uses_mock_transport(fixture_raw, fixture_settings):
     by_coords = {
         (round(location.latitude, 4), round(location.longitude, 4)): location.key
@@ -88,6 +106,7 @@ def test_fetch_raw_responses_uses_mock_transport(fixture_raw, fixture_settings):
             today=date(2026, 12, 14),
             client=client,
             retry_delay=0,
+            request_pause=0,
         )
 
     assert set(raw["forecast"]) == {location.key for location in LOCATIONS}

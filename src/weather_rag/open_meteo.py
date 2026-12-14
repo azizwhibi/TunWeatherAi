@@ -75,18 +75,33 @@ def fetch_archive_params(location: Location, start_date: date, end_date: date, t
     }
 
 
+def _retry_after_seconds(response: httpx.Response) -> float | None:
+    raw = response.headers.get("Retry-After")
+    if not raw:
+        return None
+    try:
+        return max(1.0, float(raw))
+    except ValueError:
+        return None
+
+
 def _get_json(
     client: httpx.Client,
     url: str,
     params: Mapping[str, Any],
     *,
-    attempts: int = 3,
-    retry_delay: float = 0.75,
+    attempts: int = 4,
+    retry_delay: float = 2.0,
 ) -> dict[str, Any]:
     last_error: Exception | None = None
     for attempt in range(attempts):
         try:
             response = client.get(url, params=params)
+            if response.status_code == 429 and attempt < attempts - 1:
+                wait = _retry_after_seconds(response) or (retry_delay * (2**attempt) * 2)
+                time.sleep(wait)
+                last_error = OpenMeteoError("Open-Meteo rate limit reached")
+                continue
             response.raise_for_status()
             payload = response.json()
             if not isinstance(payload, dict):
@@ -104,7 +119,8 @@ def fetch_raw_responses(
     *,
     today: date | None = None,
     client: httpx.Client | None = None,
-    retry_delay: float = 0.75,
+    retry_delay: float = 2.0,
+    request_pause: float = 0.75,
 ) -> dict[str, Any]:
     """Fetch forecast and historical archive responses for every configured location."""
 
@@ -121,13 +137,17 @@ def fetch_raw_responses(
     try:
         forecast: dict[str, Any] = {}
         archive: dict[str, Any] = {}
-        for location in LOCATIONS:
+        for index, location in enumerate(LOCATIONS):
+            if index and request_pause > 0:
+                time.sleep(request_pause)
             forecast[location.key] = _get_json(
                 http_client,
                 cfg.open_meteo_forecast_url,
                 fetch_forecast_params(location, cfg.update_timezone),
                 retry_delay=retry_delay,
             )
+            if request_pause > 0:
+                time.sleep(request_pause)
             archive[location.key] = _get_json(
                 http_client,
                 cfg.open_meteo_archive_url,
