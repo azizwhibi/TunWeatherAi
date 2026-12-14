@@ -72,7 +72,7 @@
   - Verify: manual `powershell -File scripts/daily_update.ps1`; automation list shows next run
   - Files: `scripts/daily_update.ps1`
 
-- [ ] Task 6.3: Build and commit Graphify graph; finalize project memory and push
+- [x] Task 6.3: Build and commit Graphify graph; finalize project memory and push
   - Acceptance: graph committed and queryable; `PROJECT_MEMORY.md` current; full suite and lint pass; `origin/main` up to date
   - Verify: `graphify query "How does the retrieval pipeline work?"`, `pytest -q`, `git status`, `git push origin main`
   - Files: `graphify-out/graph.json`, `graphify-out/GRAPH_REPORT.md`, `graphify-out/graph.html`, `PROJECT_MEMORY.md`, `README.md`

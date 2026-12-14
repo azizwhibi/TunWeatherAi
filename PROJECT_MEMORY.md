@@ -70,3 +70,5 @@ graphify query "<question>"
 - Verified `scripts/daily_update.ps1`: update, 24 tests pass, commit `chore: refresh Tunisia weather corpus 2026-12-14`, push to `main`.
 - Built and committed the Graphify graph (278 nodes, 640 edges, 13 communities).
 - Remaining: schedule the OpenCode automation at 06:00 `Africa/Tunis`.
+- Scheduled automation `aut_2764e56820012skucTfJKc8okY` ("Tunisia weather corpus refresh"), cron `0 6 * * *`, tz `Africa/Tunis`, next run 2026-12-15 06:00 +01:00.
+- Default chat model is `nvidia/nemotron-3.5-lightning:free`; switch `OPENROUTER_MODEL` in `.env` to use another OpenRouter chat model.
