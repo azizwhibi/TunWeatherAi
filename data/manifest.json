@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-17T11:41:17+01:00",
-  "generated_at_local": "2026-12-17 11:41 (Africa/Tunis)",
+  "generated_at": "2026-12-18T12:24:50+01:00",
+  "generated_at_local": "2026-12-18 12:24 (Africa/Tunis)",
   "source": "Open-Meteo",
   "forecast_source": "https://api.open-meteo.com/v1/forecast",
   "archive_source": "https://archive-api.open-meteo.com/v1/archive",
   "normal_period": {
-    "start": "2016-12-17",
-    "end": "2026-12-12"
+    "start": "2016-12-18",
+    "end": "2026-12-13"
   },
   "languages": [
     "en",
@@ -23,15 +23,15 @@
     "jendouba"
   ],
   "pdf_sha256": {
-    "en": "a5633c7f669e5c6388be6f95acbbf8961c913267258f413b8a0bc11701c8993f",
-    "fr": "80eff1b5a76f8accf30f95b5f472b3a7a6d430209189224804b3c41ac717ff14",
-    "ar": "5ff46243d6fc1cb3fe0e4b19f9f1ff656ebb4bedd5ca6a6a90ee8cb40946e739"
+    "en": "6d89d3876c54ada72e62cf67c73146fa7c707760f7aab666f49d5f1f80b7c83e",
+    "fr": "bd2e5fb3b7c226c2eff1b55247c41982e9d825906532f702bd192fb2f7b3213a",
+    "ar": "e9ad38fd2ad5fcc5cef769802068d9047c4e0173e22589ff8d4d5d868196c718"
   },
   "indexed": true,
   "index_chunks": {
     "en": 20,
     "fr": 23,
-    "ar": 19
+    "ar": 20
   },
   "dry_run": false,
   "updated_by": "scripts/update_corpus.py"
